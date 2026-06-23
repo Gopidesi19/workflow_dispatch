@@ -11,9 +11,14 @@ on:
         options:
           - stage
           - prodution
+      version:
+        description: "release version"
+        required: true
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: workflow-dispatch
-        run: echo "inputs are working fine"
+        run: |
+          echo "Environment: ${{ github.event.inputs.environment }}"
+          echo "Version: ${{ github.event.inputs.version }}"
