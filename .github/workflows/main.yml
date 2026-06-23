@@ -1,0 +1,19 @@
+name: workflow_dispatch
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "this is workflow-dispatch"
+        required: true
+        default: 'dev'
+        type: choice
+        options:
+          - stage
+          - prodution
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: workflow-dispatch
+        run: echo "inputs are working fine"
