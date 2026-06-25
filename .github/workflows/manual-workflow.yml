@@ -9,11 +9,9 @@ on:
         default: 'dev'
         type: choice
         options:
-          - stage
-          - prodution
-      version:
-        description: "release version"
-        required: true
+          - dev
+          - staging
+          - prod
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,4 +19,4 @@ jobs:
       - name: workflow-dispatch
         run: |
           echo "Environment: ${{ github.event.inputs.environment }}"
-          echo "Version: ${{ github.event.inputs.version }}"
+#echo "Version: ${{ github.event.inputs.version }}"
